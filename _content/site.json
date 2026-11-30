@@ -21,6 +21,11 @@
       "title": "活動内容（Activity）",
       "description": "勉強会や輪読会での学び、学生や社会人との交流、ピッチや共同企画への挑戦。Learning・Meet Up・Tryの3つの軸から、サークルが目指す活動を紹介します。"
     },
+    "achievements.html": {
+      "path": "achievements.html",
+      "title": "開発実績・技術力（Achievements）",
+      "description": "東京理科大学の学生を中心とした技術チームです。業務システム開発、AI・データ分析、Web制作など、所属メンバーがこれまでに取り組んできた開発・分析・受賞等の実績と、AI・データサイエンス分野の専門講座の修了実績を紹介します。"
+    },
     "news.html": {
       "path": "news.html",
       "title": "お知らせ・活動記録（News）",

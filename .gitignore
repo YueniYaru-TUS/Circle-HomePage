@@ -36,3 +36,6 @@ evidence/
 /tools/verify-refinement-study.cjs
 /tools/verify-section-overlap.cjs
 /tools/verify.cjs
+
+# 実績ページの元素材（氏名入りの修了証・Notebook等）。公開用に加工した画像は assets/achievements/ に置く。
+/achievements/

@@ -3,7 +3,9 @@
   "private": true,
   "scripts": {
     "build:news": "node _scripts/build-news.mjs",
-    "check:news": "node _scripts/build-news.mjs --check"
+    "check:news": "node _scripts/build-news.mjs --check",
+    "build:achievements": "node _scripts/build-achievements.mjs",
+    "check:achievements": "node _scripts/build-achievements.mjs --check"
   },
   "devDependencies": {
     "image-size": "2.1.0",

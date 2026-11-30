@@ -13,7 +13,7 @@
   const result = form.querySelector('#contact-result');
   const descriptions = {
     student: '参加や見学のご希望、活動について気になることなど、お気軽にご相談ください。',
-    partner: '交流・登壇・共同企画など、ご相談の概要をお聞かせください。',
+    partner: '開発・DX・AI活用のご相談、交流・登壇・共同企画など、ご相談の概要をお聞かせください。',
     other: '上の種類に当てはまらないご相談は、メッセージ欄に内容をご記入ください。',
   };
 

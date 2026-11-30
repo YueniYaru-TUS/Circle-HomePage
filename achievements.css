@@ -1,0 +1,217 @@
+/* 実績ページ専用。詳細ページ共通の書体・色・罫線（details.css）を前提に拡張する。 */
+.achievements-page { --achv-ink: #303537; --achv-muted: #657174; --achv-soft: #f4fbfc; --achv-neutral: #b9c8cd; }
+
+/* ヒーロー：右側に専門領域の一覧を置く */
+.achv-hero .detail-hero-grid { grid-template-columns: 1.35fr 1fr; }
+.achv-domains { list-style: none; border-top: 1px solid var(--blue); }
+.achv-domains li { display: flex; align-items: baseline; gap: 20px; padding-block: 18px; border-bottom: 1px solid var(--detail-line); font-size: clamp(15px,1.25vw,20px); color: var(--achv-ink); letter-spacing: .04em; }
+.achv-domains span { color: var(--blue); font-family: Alatsi,sans-serif; font-size: 12px; letter-spacing: .1em; }
+
+/* 01 主要実績 */
+.achv-highlights { background: var(--achv-soft); border-block: 1px solid #e0edef; --detail-cover-surface: var(--achv-soft); }
+.achv-stats { list-style: none; display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 0; margin-top: clamp(40px,5vw,72px); border-top: 1px solid var(--blue); }
+.achv-stat { padding: 28px clamp(16px,2vw,32px) 8px 0; }
+.achv-stat + .achv-stat { padding-left: clamp(16px,2vw,32px); border-left: 1px solid var(--detail-line); }
+.achv-stat-value { color: var(--blue); font-size: clamp(34px,3.6vw,64px); font-weight: 500; line-height: 1.15 !important; letter-spacing: -.01em !important; white-space: nowrap; }
+.achv-stat-value small { margin-left: .12em; font-size: .42em; letter-spacing: .04em; }
+.achv-stat-label { margin-top: 14px; color: var(--achv-ink); font-size: clamp(14px,1.05vw,17px); font-weight: 600; line-height: 1.6 !important; }
+.achv-stat-note { margin-top: 6px; color: var(--achv-muted); font-size: 12px; line-height: 1.6 !important; }
+
+/* 02 開発・分析実績 */
+.achv-project { display: grid; grid-template-columns: minmax(0,5fr) minmax(0,7fr); grid-template-rows: auto 1fr; grid-template-areas: "head media" "copy media"; gap: 0 clamp(32px,5vw,96px); align-items: start; margin-top: clamp(56px,7vw,112px); padding-top: clamp(40px,5vw,72px); border-top: 1px solid var(--detail-line); scroll-margin-top: 24px; }
+.achv-project.is-reverse { grid-template-columns: minmax(0,7fr) minmax(0,5fr); grid-template-areas: "media head" "media copy"; }
+.achv-project-head { grid-area: head; }
+.achv-project-copy { grid-area: copy; }
+.achv-project > .achv-media { grid-area: media; }
+.achv-project-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; color: var(--achv-muted); font-size: 12px; letter-spacing: .08em; line-height: 1.6 !important; }
+.achv-project-number { color: var(--blue); font-family: Alatsi,sans-serif; font-size: 14px; }
+.achv-kind { padding: 3px 10px; border: 1px solid var(--blue); border-radius: 999px; color: var(--blue); }
+.achv-project h3 { word-break: keep-all; overflow-wrap: anywhere; margin-top: 20px; font-size: clamp(24px,2.3vw,40px); font-weight: 600; line-height: 1.5; letter-spacing: .04em; }
+.achv-project-lead { margin-top: 20px; color: var(--blue); font-size: clamp(16px,1.3vw,21px); font-weight: 500; }
+.achv-project-summary { margin-top: 12px; max-width: 34em; }
+.achv-features { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin-top: 24px; }
+.achv-features li { padding: 6px 12px; background: var(--pale-blue); border-radius: 4px; color: #26505f; font-size: 13px; line-height: 1.5; }
+.achv-more { margin-top: 24px; border-block: 1px solid var(--detail-line); }
+.achv-more summary { display: flex; align-items: center; justify-content: space-between; min-height: 48px; cursor: pointer; color: var(--blue); font-size: 14px; list-style: none; }
+.achv-more summary::-webkit-details-marker { display: none; }
+.achv-more summary::after { content: "+"; font-size: 20px; line-height: 1; }
+.achv-more[open] summary::after { content: "−"; }
+.achv-more summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+.achv-more-body { display: grid; gap: 16px; padding-bottom: 24px; font-size: 14px; }
+.achv-more-body strong { display: block; margin-bottom: 4px; color: var(--achv-ink); font-size: 13px; }
+.achv-project-note { margin-top: 16px; color: var(--achv-muted); font-size: 12px; line-height: 1.8 !important; }
+.achv-links { display: flex; flex-wrap: wrap; gap: 0 32px; }
+
+/* 開発画面：ブラウザ枠と補助画面 */
+.achv-media { margin: 0; min-width: 0; }
+.achv-media > figcaption { margin-top: 12px; color: var(--achv-muted); font-size: 12px; line-height: 1.7; }
+.achv-browser { overflow: hidden; border: 1px solid #d5e2e5; border-radius: 10px; background: #fff; box-shadow: 0 24px 48px -28px rgba(0,60,80,.35); }
+.achv-browser-bar { display: flex; gap: 6px; padding: 10px 14px; border-bottom: 1px solid #e3ecee; background: #f3f7f8; }
+.achv-browser-bar i { width: 8px; height: 8px; border-radius: 50%; background: #cfdcdf; }
+.achv-shot { position: relative; display: block; cursor: zoom-in; }
+.achv-shot img { width: 100%; height: auto; }
+.achv-shot:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.achv-thumbs { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin-top: 16px; }
+.achv-thumb { overflow: hidden; aspect-ratio: 16 / 9; border: 1px solid #d5e2e5; border-radius: 6px; background: #fff; }
+.achv-thumb img { height: 100%; object-fit: cover; object-position: left top; transition: transform 400ms ease-out; }
+.achv-thumb:hover img { transform: scale(1.04); }
+
+/* Web制作：PCとスマートフォンを重ねて見せる */
+.achv-devices { position: relative; padding: 0 9% 12% 0; }
+.achv-phone { position: absolute; right: 0; bottom: 0; width: 24%; overflow: hidden; border: 6px solid #263238; border-radius: 22px; background: #263238; box-shadow: 0 24px 40px -20px rgba(0,40,60,.5); }
+.achv-phone .achv-shot img { border-radius: 14px; }
+.achv-devices > figcaption { position: absolute; left: 0; bottom: 0; max-width: 70%; }
+.achv-award { display: flex; align-items: center; gap: 20px; margin-top: 24px; padding: 18px 22px; border: 1px solid var(--blue); border-left-width: 4px; background: linear-gradient(90deg,var(--pale-blue),#fff); }
+.achv-award-rank { color: var(--blue); font-size: clamp(30px,3vw,48px); font-weight: 600; line-height: 1.1 !important; letter-spacing: .02em !important; white-space: nowrap; }
+.achv-award div p { color: var(--achv-ink); font-size: 13px; line-height: 1.7 !important; }
+.achv-award div p + p { font-weight: 600; font-size: 15px; }
+.achv-award span { margin-inline: 6px; color: var(--achv-neutral); }
+
+/* データ分析：数値とグラフ */
+.achv-analytics { padding: clamp(20px,2.4vw,36px); border: 1px solid #d5e2e5; border-radius: 10px; background: #fff; box-shadow: 0 24px 48px -28px rgba(0,60,80,.25); }
+.achv-metrics { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); list-style: none; border-bottom: 1px solid var(--detail-line); }
+.achv-metrics li { padding: 0 8px 18px 0; }
+.achv-metrics li + li { padding-left: 12px; border-left: 1px solid var(--detail-line); }
+.achv-metrics p { color: var(--blue); font-size: clamp(18px,1.7vw,30px); font-weight: 500; line-height: 1.2 !important; letter-spacing: -.01em !important; white-space: nowrap; }
+.achv-metrics small { margin-left: 2px; font-size: .5em; }
+.achv-metrics span { display: block; margin-top: 6px; color: var(--achv-muted); font-size: 11px; line-height: 1.5; }
+.achv-chart { margin: 24px 0 0; }
+.achv-more .achv-chart { margin-top: 8px; }
+.achv-chart figcaption p { font-size: 12px; line-height: 1.7 !important; color: var(--achv-muted); }
+.achv-chart .achv-chart-title { margin-bottom: 4px; color: var(--achv-ink); font-size: 14px; font-weight: 600; }
+.achv-chart svg { display: block; width: 100%; height: auto; margin-top: 12px; overflow: visible; font-family: "Alan Sans","Noto Sans JP",sans-serif; }
+.achv-grid line { stroke: #e6eef0; stroke-width: 1; }
+.achv-grid text,.achv-axis text { fill: var(--achv-muted); font-size: 12px; }
+.achv-line { fill: none; stroke: var(--blue); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.achv-marker { stroke: var(--blue); stroke-width: 1; stroke-dasharray: 3 4; opacity: .5; }
+.achv-dot { fill: var(--blue); stroke: #fff; stroke-width: 2; }
+.achv-hit { fill: transparent; }
+.achv-point { outline: none; }
+.achv-tip { fill: var(--achv-ink); font-size: 12px; opacity: 0; transition: opacity 150ms; pointer-events: none; }
+.achv-point:is(:hover,:focus-visible) .achv-tip { opacity: 1; }
+.achv-point:is(:hover,:focus-visible) .achv-dot { r: 6px; }
+.achv-point:focus-visible .achv-hit { stroke: var(--blue); stroke-width: 1.5; }
+.achv-callout { fill: var(--achv-ink); font-size: 13px; font-weight: 600; }
+.achv-bar path { fill: var(--achv-neutral); }
+.achv-bar.is-best path { fill: var(--blue); }
+.achv-bar text { fill: var(--achv-ink); font-size: 12px; }
+.achv-bar.is-best .achv-bar-name,.achv-bar.is-best .achv-bar-value { font-weight: 600; }
+.achv-chart-source { margin-top: 8px; color: var(--achv-muted); font-size: 11px; line-height: 1.6 !important; }
+.achv-table { margin-top: 8px; font-size: 12px; }
+.achv-table summary { display: inline-flex; align-items: center; min-height: 32px; cursor: pointer; color: var(--blue); }
+.achv-table table { width: 100%; margin-top: 8px; border-collapse: collapse; }
+.achv-table :is(th,td) { padding: 6px 8px; border-bottom: 1px solid var(--detail-line); text-align: right; font-weight: 400; }
+.achv-table :is(th,td):first-child { text-align: left; }
+.achv-table th { color: var(--achv-muted); }
+
+/* 03 専門性・修了実績 */
+.achv-credentials { background: var(--pale-blue); --detail-cover-surface: var(--pale-blue); }
+.achv-fields { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin-top: 28px; }
+.achv-fields li { padding: 6px 14px; border: 1px solid #8ebdcc; border-radius: 999px; background: #fff; color: #26505f; font-size: 13px; }
+.achv-certs { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(20px,2.4vw,40px); list-style: none; margin-top: clamp(40px,5vw,72px); }
+.achv-cert { display: flex; flex-direction: column; overflow: hidden; border-radius: 8px; background: #fff; box-shadow: 0 16px 32px -24px rgba(0,60,80,.35); }
+.achv-cert-image { position: relative; display: block; overflow: hidden; aspect-ratio: 4 / 3; background: #fbf8ec; cursor: zoom-in; }
+.achv-cert-image img { width: 100%; height: auto; transform: translateY(-4%); transition: transform 500ms ease-out; }
+.achv-cert-image:hover img { transform: translateY(-4%) scale(1.04); }
+.achv-cert-image:focus-visible { outline: 2px solid var(--blue); outline-offset: -4px; }
+.achv-zoom { position: absolute; right: 12px; bottom: 12px; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,.92); color: var(--blue); font-size: 18px; box-shadow: 0 4px 12px rgba(0,0,0,.12); }
+.achv-cert-copy { display: flex; flex: 1; flex-direction: column; padding: 20px 22px 24px; border-top: 1px solid #ece6d2; }
+.achv-cert-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 12px; }
+.achv-cert-field { color: var(--blue); font-size: 11px; letter-spacing: .12em; line-height: 1.6 !important; }
+.achv-cert .achv-cert-date { margin-top: 0 !important; color: var(--achv-muted); font-family: "Alan Sans","Noto Sans JP",sans-serif; font-size: 12px !important; letter-spacing: .04em; white-space: nowrap; }
+/* 画像を載せない修了証：上端の線と修了マークで区切る */
+.achv-cert--text { border-top: 3px solid var(--blue); }
+.achv-cert--text .achv-cert-copy { position: relative; padding: 28px 26px 26px; border-top: 0; }
+.achv-cert--text h3 { margin-top: 18px; font-size: clamp(18px,1.4vw,22px); }
+.achv-cert h3 { margin-top: 8px; font-size: clamp(16px,1.25vw,19px); font-weight: 600; line-height: 1.5; }
+.achv-cert-badge { display: inline-block; margin-left: 4px; padding: 1px 8px; background: var(--blue); border-radius: 3px; color: #fff; font-size: 11px; font-weight: 500; vertical-align: .2em; letter-spacing: .04em; }
+.achv-cert-copy > p:not(.achv-cert-field) { margin-top: 10px; font-size: 13px; line-height: 1.8 !important; }
+.achv-cert .achv-cert-issuer { margin-top: auto !important; padding-top: 14px; color: var(--achv-muted); font-size: 11px !important; }
+.achv-section-note { margin-top: 32px; color: var(--achv-muted); font-size: 12px; line-height: 1.8 !important; }
+
+/* 04 受賞・その他の経験 */
+.achv-exps { list-style: none; margin-top: clamp(40px,5vw,72px); border-top: 1px solid var(--blue); }
+.achv-exp { display: grid; grid-template-columns: minmax(120px,.7fr) minmax(160px,1fr) minmax(0,2.2fr); gap: 16px 4vw; align-items: baseline; padding-block: 28px; border-bottom: 1px solid var(--detail-line); }
+.achv-exp-kind { color: var(--achv-muted); font-size: 12px; letter-spacing: .1em; }
+.achv-exp-value { color: var(--blue); font-family: "Alan Sans","Noto Sans JP",sans-serif; font-size: clamp(22px,2vw,34px); font-weight: 500; line-height: 1.3 !important; letter-spacing: 0 !important; }
+.achv-exp h3 { font-size: clamp(16px,1.3vw,21px); font-weight: 600; line-height: 1.6; }
+.achv-exp div p { margin-top: 4px; font-size: 14px; }
+
+/* 05 ご相談 */
+.achv-cta { background: linear-gradient(135deg,#00577a 0%,var(--blue) 55%,#0a86ad 100%); color: #fff; --detail-cover-surface: var(--blue); }
+.achv-cta-inner { max-width: 960px; margin-inline: auto; text-align: center; }
+.achv-cta .detail-eyebrow { color: #cdeef8; }
+.achv-cta h2 { word-break: auto-phrase; margin-top: 24px; color: #fff; font-size: clamp(26px,3.2vw,52px); font-weight: 600; line-height: 1.55; letter-spacing: .04em; }
+.achv-cta h2 em { font-style: normal; color: #d8f6ff; }
+.achv-cta-inner > p { max-width: 36em; margin: 24px auto 0; color: #e8f7fb; }
+.achv-cta-topics { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 12px; list-style: none; margin-top: 32px; }
+.achv-cta-topics li { padding: 6px 14px; border: 1px solid rgba(255,255,255,.45); border-radius: 999px; font-size: 13px; }
+.achv-cta-button { display: inline-flex; align-items: center; gap: 24px; min-height: 64px; margin-top: 40px; padding: 0 36px; border-radius: 999px; background: #fff; color: var(--blue); font-weight: 600; letter-spacing: .04em; box-shadow: 0 16px 32px -16px rgba(0,0,0,.4); }
+.achv-cta-button:hover { gap: 32px; }
+.achv-cta-button:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+.achv-disclaimer { padding-top: 24px; line-height: 1.8; }
+
+/* 拡大表示 */
+.achv-lightbox { width: min(1200px,94vw); max-width: none; max-height: 94vh; padding: 0; border: 0; border-radius: 10px; background: #fff; overflow: visible; }
+.achv-lightbox::backdrop { background: rgba(16,30,36,.82); }
+.achv-lightbox figure { margin: 0; padding: 16px; }
+.achv-lightbox img { width: 100%; max-height: calc(94vh - 96px); object-fit: contain; }
+.achv-lightbox figcaption { padding: 12px 4px 0; color: var(--achv-ink); font-size: 13px; }
+.achv-lightbox button { position: absolute; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #fff; color: var(--blue); font: inherit; font-size: 20px; cursor: pointer; box-shadow: 0 4px 16px rgba(0,0,0,.25); }
+.achv-lightbox button:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.achv-lightbox-close { top: -18px; right: -18px; }
+.achv-lightbox-prev { top: 50%; left: -22px; transform: translateY(-50%); }
+.achv-lightbox-next { top: 50%; right: -22px; transform: translateY(-50%); }
+.achv-lightbox button[hidden] { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .achv-cta-button { transition: gap 220ms ease-out; }
+  .achv-lightbox[open] { animation: about-copy-fade-up 240ms ease-out both; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .achv-thumb img,.achv-cert-image img { transition: none; }
+}
+
+@media (max-width: 999.98px) {
+  .achv-stats { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .achv-stat:nth-child(3) { padding-left: 0; border-left: 0; }
+  .achv-stat:nth-child(n+3) { border-top: 1px solid var(--detail-line); }
+  .achv-project,.achv-project.is-reverse { grid-template-columns: 1fr; grid-template-rows: none; grid-template-areas: "head" "media" "copy"; row-gap: 28px; }
+  .achv-certs { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .achv-metrics { grid-template-columns: repeat(3,minmax(0,1fr)); row-gap: 18px; }
+  .achv-metrics li:nth-child(4) { padding-left: 0; border-left: 0; }
+}
+@media (max-width: 699.98px) {
+  .achv-hero .detail-hero-grid { grid-template-columns: 1fr; }
+  .achv-hero h1 { font-size: clamp(44px,13vw,104px); }
+  .achv-stat,.achv-stat + .achv-stat { padding: 22px 12px 14px 0; }
+  .achv-stat:nth-child(even) { padding-left: 14px; }
+  .achv-stat-value { font-size: clamp(26px,8vw,40px); }
+  .achv-certs { grid-template-columns: 1fr; gap: 16px; }
+  .achv-cert:has(.achv-cert-image) { flex-direction: row; }
+  .achv-cert-image { flex: none; width: 34%; aspect-ratio: auto; }
+  .achv-cert-image img { height: 100%; object-fit: cover; object-position: top; transform: none; }
+  .achv-cert-image:hover img { transform: none; }
+  .achv-zoom { right: 6px; bottom: 6px; width: 28px; height: 28px; font-size: 15px; }
+  .achv-cert:has(.achv-cert-image) .achv-cert-copy { padding: 14px 16px 16px; border-top: 0; border-left: 1px solid #ece6d2; }
+  .achv-cert--text .achv-cert-copy { padding: 22px 20px 20px; }
+  .achv-cert h3 { font-size: 15px; }
+  .achv-cert-copy > p:not(.achv-cert-field) { font-size: 12px; }
+  /* グラフは縮小表示されるため、文字を相対的に大きくする */
+  .achv-grid text,.achv-axis text,.achv-bar text,.achv-tip { font-size: 20px; }
+  .achv-callout { font-size: 20px; }
+  .achv-bar .achv-bar-name { font-size: 18px; }
+  .achv-exp { grid-template-columns: 1fr; gap: 6px; }
+  .achv-metrics { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .achv-metrics li:nth-child(n) { padding-left: 0; border-left: 0; }
+  .achv-metrics li:nth-child(even) { padding-left: 12px; border-left: 1px solid var(--detail-line); }
+  .achv-award { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .achv-devices { padding: 0 6% 14% 0; }
+  .achv-phone { width: 30%; border-width: 4px; border-radius: 16px; }
+  .achv-devices > figcaption { position: static; max-width: none; margin-top: 16px; }
+  .achv-cta-button { width: 100%; justify-content: center; padding: 0 20px; gap: 16px; }
+  .achv-lightbox figure { padding: 10px 10px 36px; }
+  .achv-lightbox-close { top: -14px; right: -6px; }
+  .achv-lightbox-prev { left: 4px; top: auto; bottom: -22px; transform: none; }
+  .achv-lightbox-next { right: 4px; top: auto; bottom: -22px; transform: none; }
+}

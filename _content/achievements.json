@@ -1,0 +1,380 @@
+{
+  "_readme": "実績ページ（achievements.html）の掲載データ。編集後に npm run build:achievements を実行すると、ページ本文が再生成されます。publish を false にした項目は掲載されません。confirmed が false の項目はビルド時に「公開前の確認が必要」と表示されます。evidence と internalNote は公開されません。",
+  "highlights": [
+    {
+      "value": "全国1位",
+      "label": "全国中学高校Webコンテスト",
+      "note": "プラチナ賞・文部科学大臣賞",
+      "confirmed": true,
+      "evidence": "本人確認済み（2026-11-30）"
+    },
+    {
+      "value": "6",
+      "unit": "講座",
+      "label": "AI・データサイエンス専門講座 修了",
+      "note": "東京大学 松尾・岩澤研究室 主宰講座ほか",
+      "confirmed": true,
+      "evidence": "achievements/certificate1〜6.pdf"
+    },
+    {
+      "value": "上位約17",
+      "unit": "%",
+      "label": "データ分析コンペティション",
+      "note": "GCI 2026 Summer 最終課題",
+      "confirmed": true,
+      "evidence": "本人確認済み（2026-11-30）: GCI 2026 Summer 最終課題のコンペ"
+    },
+    {
+      "value": "1,470",
+      "unit": "人",
+      "label": "従業員データの分析・事業提案",
+      "note": "離職予測モデルと経営改善提案",
+      "confirmed": true,
+      "evidence": "achievements/report.pdf p.4"
+    }
+  ],
+  "projects": [
+    {
+      "id": "tutoring",
+      "publish": true,
+      "kind": "システム開発",
+      "category": "業務DX・システム開発",
+      "title": "学習塾向け|業務管理システム",
+      "lead": "複雑な教室運営を、ひとつの画面に。",
+      "summary": "学習塾における授業スケジュール、生徒・講師情報、欠席・振替申請などを一元管理する業務システム。複雑な教室運営業務をデジタル化し、管理業務の効率化を支援します。",
+      "challenge": "授業の割当、欠席連絡、振替候補の調整など、教室運営には多くの関係者と手作業の確認が発生します。",
+      "features": [
+        "授業スケジュール管理",
+        "生徒・講師情報管理",
+        "欠席・振替申請管理",
+        "承認フロー",
+        "データの一元管理"
+      ],
+      "images": [
+        {
+          "src": "assets/achievements/tutoring-schedule.webp",
+          "alt": "席とコマごとに授業の割当を表示するスケジュール画面",
+          "caption": "スケジュール：席・コマごとの授業割当を日別／週間で表示"
+        },
+        {
+          "src": "assets/achievements/tutoring-approval.webp",
+          "alt": "生徒・保護者から提出された振替申請を一覧で承認する画面",
+          "caption": "振替承認：申請内容と希望候補を確認して承認・却下"
+        },
+        {
+          "src": "assets/achievements/tutoring-students.webp",
+          "alt": "生徒情報を検索・絞り込みして管理する生徒マスタ画面",
+          "caption": "生徒マスタ：検索・絞り込み、CSV入出力、招待URLの発行"
+        }
+      ],
+      "note": "画面内の氏名はすべて表示用のサンプルデータです。",
+      "links": []
+    },
+    {
+      "id": "scheduling",
+      "publish": true,
+      "kind": "Webアプリ開発",
+      "category": "業務効率化・Webアプリケーション開発",
+      "title": "組織向け|スケジュール|管理システム",
+      "lead": "全員が集まれる時間が、ひと目でわかる。",
+      "summary": "組織内のメンバーの予定や空き時間を収集・集計し、活動日程やイベントの調整を効率化するWebアプリケーション。参加可能な時間帯を可視化し、複数人のスケジュール調整を支援します。",
+      "challenge": "人数が増えるほど、個別の予定を突き合わせて候補日を探す作業は負担になります。",
+      "features": [
+        "イベント管理",
+        "メンバーの空き時間登録",
+        "スケジュールの自動集計",
+        "ヒートマップによる可視化"
+      ],
+      "images": [
+        {
+          "src": "assets/achievements/scheduling-heatmap.webp",
+          "alt": "曜日と時間帯ごとに参加可能な人数を色の濃さで示すヒートマップ",
+          "caption": "集計：曜日×時間帯ごとの参加可能人数をヒートマップで可視化"
+        },
+        {
+          "src": "assets/achievements/scheduling-availability.webp",
+          "alt": "週間カレンダー上で授業時間と空き時間を登録する画面",
+          "caption": "空き時間登録：ドラッグ操作で週間の空き時間を入力"
+        },
+        {
+          "src": "assets/achievements/scheduling-events.webp",
+          "alt": "受付中と受付終了のイベントを一覧表示する画面",
+          "caption": "イベント管理：受付中・受付終了のイベントを一覧で管理"
+        }
+      ],
+      "links": []
+    },
+    {
+      "id": "analytics",
+      "publish": true,
+      "kind": "分析・事業提案",
+      "category": "AI・データサイエンス・経営分析",
+      "title": "AI・データ分析を|活用した|経営改善提案",
+      "lead": "データから、離職を防ぐ打ち手を導く。",
+      "summary": "大手IT企業を想定し、1,470人分の従業員データを分析。機械学習を活用した離職予測モデルを構築し、データに基づく経営改善施策や費用対効果の試算を行いました。",
+      "challenge": "専門人材の離職は、採用・育成コストの増加やプロジェクトの遅延に直結します。",
+      "features": [
+        "データ分析・可視化",
+        "機械学習による予測モデルの構築",
+        "統計的な仮説検証",
+        "経営改善施策の提案",
+        "費用対効果の分析"
+      ],
+      "metrics": [
+        {
+          "value": "1,470",
+          "unit": "人",
+          "label": "分析対象"
+        },
+        {
+          "value": "0.8273",
+          "label": "ROC-AUC"
+        },
+        {
+          "value": "62.2",
+          "unit": "%",
+          "label": "離職者捕捉率"
+        },
+        {
+          "value": "約1,900",
+          "unit": "万円",
+          "label": "推定純便益"
+        },
+        {
+          "value": "46.7",
+          "unit": "%",
+          "label": "推定ROI"
+        }
+      ],
+      "charts": [
+        "netBenefit",
+        "modelComparison"
+      ],
+      "context": "GCI 2026 Summer 最終課題として取り組んだ、想定企業（米国大手IT企業を想定）に対する分析・事業提案です。",
+      "note": "推定純便益・推定ROIは、離職防止率10%などの仮定に基づくシミュレーション結果であり、実際の導入成果ではありません。ROC-AUCは5分割交差検証の平均値、離職者捕捉率はリスク上位20%を抽出した場合の値です。",
+      "images": [],
+      "links": []
+    },
+    {
+      "id": "webcontest",
+      "publish": true,
+      "kind": "受賞作品",
+      "category": "Web制作・UI/UX・受賞実績",
+      "title": "全国Webコンテスト|受賞作品|「海水淡水化完遂計画」",
+      "lead": "社会課題を、伝わるデザインに。",
+      "summary": "世界の水資源問題と海水淡水化技術をテーマとしたWebサイトを制作。情報設計、ビジュアルデザイン、レスポンシブ対応などに取り組み、全国中学高校Webコンテストにおいて全国1位を獲得しました。",
+      "award": {
+        "rank": "全国1位",
+        "titles": [
+          "プラチナ賞",
+          "文部科学大臣賞"
+        ],
+        "contest": "全国中学高校Webコンテスト"
+      },
+      "features": [
+        "Webサイトの企画・制作",
+        "UI/UXデザイン",
+        "PC・スマートフォン対応",
+        "チーム開発"
+      ],
+      "images": [
+        {
+          "src": "assets/achievements/webcontest-desktop.webp",
+          "alt": "水滴をモチーフにした立体的なビジュアルを配置したWebサイトのトップページ（PC表示）",
+          "caption": "PC表示",
+          "device": "desktop"
+        },
+        {
+          "src": "assets/achievements/webcontest-mobile.webp",
+          "alt": "同じWebサイトのスマートフォン表示",
+          "caption": "スマートフォン表示",
+          "device": "mobile"
+        }
+      ],
+      "note": "所属メンバーがチームで制作した作品です。",
+      "links": [
+        {
+          "label": "作品サイトを見る",
+          "url": "https://contest.japias.jp/tqj26/260162K/"
+        }
+      ]
+    }
+  ],
+  "charts": {
+    "netBenefit": {
+      "title": "支援対象の割合と推定純便益",
+      "description": "離職リスク上位の何%に支援を行うかを変えたときの推定純便益（シミュレーション）。上位20%で最大となった。",
+      "xLabel": "支援対象の割合（全従業員に対する%）",
+      "yLabel": "推定純便益（百万円）",
+      "highlight": 20,
+      "points": [
+        [
+          5,
+          8.1
+        ],
+        [
+          10,
+          13.5
+        ],
+        [
+          15,
+          17.1
+        ],
+        [
+          20,
+          19.0
+        ],
+        [
+          25,
+          16.4
+        ],
+        [
+          30,
+          16.4
+        ],
+        [
+          35,
+          13.6
+        ],
+        [
+          40,
+          12.7
+        ],
+        [
+          45,
+          11.2
+        ],
+        [
+          50,
+          6.0
+        ]
+      ],
+      "source": "GCI 2026 Summer 最終課題レポートの試算結果より作成"
+    },
+    "modelComparison": {
+      "title": "予測モデルの比較（ROC-AUC）",
+      "description": "4種類のモデルを5分割交差検証で比較し、ROC-AUCが最も高く解釈もしやすいロジスティック回帰を採用した。",
+      "highlight": "ロジスティック回帰",
+      "bars": [
+        [
+          "ロジスティック回帰",
+          0.8273
+        ],
+        [
+          "LightGBM",
+          0.8209
+        ],
+        [
+          "ランダムフォレスト",
+          0.8187
+        ],
+        [
+          "ベースライン",
+          0.5
+        ]
+      ],
+      "source": "GCI 2026 Summer 最終課題レポートの検証結果より作成"
+    }
+  },
+  "credentials": {
+    "lead": "東京大学大学院工学系研究科 松尾・岩澤研究室が主宰する講座をはじめ、AI・データサイエンス分野の専門講座を修了したメンバーが在籍しています。",
+    "fields": [
+      "AI経営",
+      "データサイエンス",
+      "機械学習",
+      "深層学習",
+      "生成AI",
+      "Physical AI"
+    ],
+    "note": "各講座の修了はメンバー個人の受講実績であり、大学による団体の認定や、大学との提携を示すものではありません。修了証の原本は、必要に応じてご確認いただけます。",
+    "items": [
+      {
+        "publish": true,
+        "title": "GCI 2026 Summer",
+        "badge": "Advanced修了",
+        "field": "データサイエンス・マーケティング",
+        "description": "データ分析とマーケティングに関する所定のプログラムを修了し、最終審査に合格。",
+        "issuer": "東京大学 松尾・岩澤研究室 主宰（グローバル消費インテリジェンス寄附講座）",
+        "date": "2026-09"
+      },
+      {
+        "publish": true,
+        "title": "Deep Learning 応用講座 2026 Summer",
+        "badge": "深層生成モデル",
+        "field": "生成AI・深層学習",
+        "description": "深層生成モデルの設計と開発に関するプログラムを修了し、最終審査に合格。",
+        "issuer": "東京大学 松尾・岩澤研究室 主宰",
+        "date": "2026-10"
+      },
+      {
+        "publish": true,
+        "title": "Deep Learning 基礎講座 2026 Spring",
+        "field": "深層学習",
+        "description": "深層学習の基礎理論と実装に関するプログラムを修了し、最終審査に合格。",
+        "issuer": "東京大学 松尾・岩澤研究室 主宰",
+        "date": "2026-07"
+      },
+      {
+        "publish": true,
+        "title": "Physical AI 基礎編 2026",
+        "field": "Physical AI",
+        "description": "実世界で動作するAI（Physical AI）の基礎を学ぶプログラムを修了。",
+        "issuer": "東京大学 松尾・岩澤研究室 主宰",
+        "date": "2026-09"
+      },
+      {
+        "publish": true,
+        "title": "AI Business Insights 2026",
+        "field": "AI経営",
+        "description": "組織の戦略にAI技術を利活用するための基礎知識・企業事例を学ぶプログラムを修了。",
+        "issuer": "東京大学 AI経営寄付講座",
+        "date": "2026-04"
+      },
+      {
+        "publish": true,
+        "title": "GCIベーシック 2026 Winter",
+        "field": "データサイエンス",
+        "description": "ゼロから始めるデータサイエンス入門講座の所定のプログラムを修了。",
+        "issuer": "東京大学 松尾・岩澤研究室 主宰",
+        "date": "2026-04"
+      }
+    ],
+    "_imageNote": "修了証の画像は大学ロゴ・署名・印影を含むため掲載しない。画像を載せてよい資格等は image（拡大用）と thumb（一覧用）を指定すると画像付きカードになる。"
+  },
+  "experiences": [
+    {
+      "publish": true,
+      "kind": "コンペティション",
+      "value": "上位約17%",
+      "title": "GCI 2026 Summer 最終課題コンペティション",
+      "description": "NFL Draftを題材とした予測コンペティションで、AUC 0.8336を記録し、上位約17%の成績を収めました。",
+      "confirmed": true,
+      "evidence": "本人確認済み（2026-11-30）: いずれもGCI 2026 Summer最終課題のコンペ。上位約17%とAUC 0.8336は同一コンペの結果として1件に統合した。別のコンペであれば2件に分けること。"
+    },
+    {
+      "publish": true,
+      "kind": "実務経験",
+      "value": "Internship",
+      "title": "IT企業でのインターン経験",
+      "description": "IT企業でのインターンシップを通じて、企業の現場での業務を経験。",
+      "confirmed": true,
+      "evidence": "本人確認済み（2026-11-30）。企業名は掲載しない。"
+    },
+    {
+      "publish": true,
+      "kind": "専門性",
+      "value": "AI / ML",
+      "title": "AI・機械学習の学習・開発経験",
+      "description": "専門講座での体系的な学習に加え、予測モデルの構築やデータ分析を実際に手がけています。",
+      "confirmed": true
+    },
+    {
+      "publish": true,
+      "kind": "チーム開発",
+      "value": "Team",
+      "title": "チームでのプロジェクト開発経験",
+      "description": "Webサイト制作や業務システム開発など、チームで企画から公開まで取り組んだ経験があります。",
+      "confirmed": true
+    }
+  ]
+}

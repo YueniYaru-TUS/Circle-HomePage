@@ -26,9 +26,10 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
-      - name: NEWSを生成
+      - name: 実績ページとNEWSを生成
         run: |
           npm ci --ignore-scripts
+          npm run build:achievements
           npm run build:news
       - name: 公開ファイルをまとめる
         run: |
