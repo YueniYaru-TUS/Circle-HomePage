@@ -95,7 +95,7 @@ ${main}
     </section>
   </div>
   <div class="footer-meta">
-    <p>© 2026 <span data-site-name="［団体名］">${html(siteName || '［団体名］')}</span></p>
+    <p>© 2026 <span data-site-name>${html(siteName)}</span></p>
     <a href="#top">ページ上部へ <span aria-hidden="true">↑</span></a>
   </div>
 </footer>
