@@ -8,6 +8,7 @@ if (base.protocol !== 'https:' || base.username || base.password || base.search 
 }
 
 export const siteName = site.name.trim();
+const siteTitle = site.title.trim();
 export const pages = site.pages;
 export const html = value => String(value).replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
 const publicUrl = path => new URL(path, base).href;
@@ -25,7 +26,7 @@ function shareable(image) {
 }
 
 export function pageMetadata({ path, title, description, type = 'website', image }) {
-  const pageTitle = siteName ? `${title} | ${siteName}` : title;
+  const pageTitle = title ? `${title} | ${siteTitle}` : siteTitle;
   const canonical = publicUrl(path);
   const shareImage = shareable(image) ? image : defaultImage;
   const openGraph = {
@@ -34,7 +35,7 @@ export function pageMetadata({ path, title, description, type = 'website', image
     type,
     url: canonical,
     locale: 'ja_JP',
-    site_name: siteName,
+    site_name: siteTitle,
     ...(shareImage && {
       image: publicUrl(shareImage.src),
       'image:alt': shareImage.alt,
@@ -63,8 +64,8 @@ export function applyPageMetadata(document, file) {
   }
   const eol = document.includes('\r\n') ? '\r\n' : '\n';
   return (document.slice(0, start) + pageMetadata(pages[file]).replaceAll('\n', eol) + document.slice(end + seoEnd.length))
-    .replace(/(<(?:span|dd) data-site-name="([^"]+)">)[^<]*(<\/(?:span|dd)>)/g,
-      (_, opening, fallback, closing) => opening + (siteName ? html(siteName) : fallback) + closing);
+    .replace(/(<(?:span|dd) data-site-name>)[^<]*(<\/(?:span|dd)>)/g,
+      (_, opening, closing) => opening + html(siteName) + closing);
 }
 
 export function sitemap(articlePaths) {

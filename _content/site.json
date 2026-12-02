@@ -1,6 +1,7 @@
 {
   "baseUrl": "https://onzzuniv.github.io/webdev/",
-  "name": "",
+  "name": "∴やる",
+  "title": "∴やる | サークル公式サイト",
   "shareImage": {
     "src": "assets/social/share.jpg",
     "alt": "ビジネスを学び、仲間と試す。東京理科大学の学生を中心としたサークル"
@@ -8,7 +9,6 @@
   "pages": {
     "index.html": {
       "path": "",
-      "title": "起業・経営・ビジネスを学ぶ学生サークル",
       "description": "東京理科大学の学生を中心としたサークルです。起業・経営・ビジネスをテーマに、輪読会や意見交換、学生や社会人との交流を通じて、学びを小さな企画や実践につなげることを目指しています。"
     },
     "about.html": {
