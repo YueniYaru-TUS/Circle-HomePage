@@ -26,13 +26,13 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
-      - name: 実績ページ・比較プレビュー・NEWSを生成
+      - name: 実績ページ・NEWS・比較プレビューを生成
         run: |
           npm ci --ignore-scripts
           npm run build:achievements
-          # 比較版は確認済みのHOME原稿を使い、公開NEWSの生成とは分ける。
-          node _scripts/build-design-preview.mjs _site/design-preview
           npm run build:news
+          # 生成済みのHOMEから、比較版にも同じ新着NEWSを取り込む。
+          node _scripts/build-design-preview.mjs _site/design-preview
       - name: 公開ファイルをまとめる
         run: |
           mkdir -p _site
