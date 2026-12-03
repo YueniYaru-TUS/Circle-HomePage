@@ -1,0 +1,46 @@
+/* 第一案のAboutに淡い青と設立のきっかけを加える。 */
+.first-preview .about {
+  --paper: #f1f7f9;
+  background: var(--paper);
+}
+.first-preview .about-copy > .first-about-reason {
+  border-inline-start: 1px solid var(--blue);
+  padding-inline-start: clamp(12px, 1.3vw, 20px);
+  color: var(--heading);
+  font-size: clamp(17px, 1.43vw, 24px);
+  font-weight: 500;
+  line-height: 1.7;
+  text-wrap: balance;
+}
+.first-preview .about-copy > .first-about-reason + p {
+  margin-top: clamp(16px, 1.7vw, 26px);
+}
+
+.first-preview .first-action-mark {
+  margin-inline-end: .45em;
+  color: var(--blue);
+}
+
+/* 既存のスロットの選択位置を使い、右の色面だけを切り替える。 */
+@media (min-width: 1200px) and (prefers-reduced-motion: no-preference) {
+  .first-preview [data-activity-slot-visible][data-activity-slot-index="0"] {
+    --first-action-panel: #ceeff2;
+  }
+  .first-preview [data-activity-slot-visible][data-activity-slot-index="1"] {
+    --first-action-panel: #daeef8;
+  }
+  .first-preview [data-activity-slot-visible][data-activity-slot-index="2"] {
+    --first-action-panel: #dff3ef;
+  }
+  .first-preview [data-activity-slot] > .activity-layout::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 0 45%;
+    background-color: var(--first-action-panel, transparent);
+    transition: background-color 360ms ease-out;
+    pointer-events: none;
+  }
+  .first-preview [data-activity-slot] [data-activity-item-cover]::before {
+    background: var(--first-action-panel, var(--pale-blue));
+  }
+}

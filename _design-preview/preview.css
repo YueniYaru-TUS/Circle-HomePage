@@ -1,0 +1,37 @@
+/* 比較の入口と切り替えは、どちらの試作でも同じ表示にする。 */
+.preview-switch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 clamp(12px, 3vw, 32px);
+  padding-inline: var(--site-gutter);
+  border-bottom: 1px solid #cbdde1;
+  background: #f1f7f9;
+  color: #42616b;
+  font-size: .8125rem;
+  line-height: 1.5;
+}
+.preview-switch > :first-child { margin-inline-end: auto; }
+.preview-switch a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--blue); }
+.preview-switch a:hover, .preview-table a:hover, .preview-home-link:hover { text-decoration: underline; text-underline-offset: .2em; }
+.preview-switch a:focus-visible, .preview-index a:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.preview-switch [aria-current] { font-weight: 600; }
+
+.preview-index { max-width: 76rem; margin-inline: auto; padding: clamp(36px,7vw,100px) clamp(20px,6vw,80px); }
+.preview-home-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--blue); font-size: .875rem; }
+.preview-index h1 { margin-top: 20px; font-size: clamp(2.3rem, 6vw, 5.5rem); line-height: 1.15; }
+.preview-choices { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; margin-block: clamp(24px,4vw,52px); }
+.preview-choices section { display: flex; flex-direction: column; align-items: flex-start; padding: clamp(22px, 3.2vw, 48px); background: #f1f7f9; }
+.preview-choices section + section { background: #e6faff; }
+.preview-choices h2 { font-size: clamp(1.5rem, 3vw, 2.5rem); }
+.preview-choices p { margin-block: 8px 22px; font-size: 1rem; line-height: 1.75; }
+.preview-primary { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-top: auto; padding: 8px 14px; background: var(--blue); color: white; font-size: .875rem; font-weight: 600; }
+.preview-primary:hover { background: #153743; }
+.preview-table { width: 100%; border-collapse: collapse; text-align: left; font-size: .875rem; }
+.preview-table :is(th, td) { padding: 0 8px; border-bottom: 1px solid #cbdde1; font-weight: 500; }
+.preview-table thead th { padding-block: 10px; }
+.preview-table a { display: inline-flex; align-items: center; min-height: 44px; color: var(--blue); }
+.preview-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 639.98px) {
+  .preview-choices { grid-template-columns: 1fr; }
+}

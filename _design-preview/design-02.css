@@ -1,0 +1,506 @@
+/* 第二案。立ち上げの理由から、共通の「∴」で三つの活動をつなぐ。 */
+.design-two {
+  --two-branch-line: #85b6c4;
+  --two-muted: #526970;
+  --two-learning-surface: #daeef8;
+  --two-try-surface: #dff3ef;
+}
+.design-two a:focus-visible { outline: 2px solid var(--blue); outline-offset: 5px; }
+.two-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--blue);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .08em;
+}
+.two-label > span { font-size: 22px; line-height: 1; letter-spacing: 0; }
+.two-heading {
+  font-size: clamp(29px, 4.1vw, 66px);
+  font-weight: 600;
+  line-height: 1.37;
+  letter-spacing: .01em;
+}
+.two-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 44px;
+  width: fit-content;
+  border-bottom: 1px solid var(--two-branch-line);
+  color: var(--blue);
+  font-size: 14px;
+  font-weight: 600;
+}
+.two-text-link:hover { border-color: var(--blue); }
+
+/* 名称からコピー、成り立ちへの導線まで中央の軸に揃える。 */
+.two-hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: min(750px, calc(100svh - 96px));
+  padding: clamp(50px, 7vw, 106px) var(--site-gutter);
+  text-align: center;
+}
+.two-hero-label {
+  color: var(--blue);
+  font-size: clamp(12px, 1.04vw, 15px);
+  font-weight: 500;
+  line-height: 1.7;
+}
+.two-wordmark {
+  margin-block: clamp(22px, 3vw, 44px) clamp(16px, 2.2vw, 32px);
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: clamp(63px, 10.6vw, 180px);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -.06em;
+  white-space: nowrap;
+}
+:is(.two-wordmark, .two-action-mark) ruby { color: var(--blue); ruby-position: under; ruby-align: center; }
+:is(.two-wordmark, .two-action-mark) rt { font-size: clamp(11px, 1vw, 15px); font-weight: 500; line-height: 1.4; letter-spacing: .1em; }
+.two-hero-line { color: var(--heading); font-size: clamp(24px, 3vw, 44px); font-weight: 600; letter-spacing: .05em; }
+.two-hero-intro {
+  max-width: 34em;
+  margin-top: 12px;
+  color: var(--two-muted);
+  font-size: clamp(16px, 1.13vw, 18px);
+  line-height: 1.8;
+  text-wrap: balance;
+}
+.two-hero-intro > span { white-space: nowrap; }
+.two-start {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: clamp(27px, 4vw, 55px);
+  color: var(--blue);
+  font-size: 13px;
+  font-weight: 600;
+}
+.two-round-arrow {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-size: 20px;
+  line-height: 1;
+}
+.two-start:is(:hover, :focus-visible) .two-round-arrow { border-color: var(--blue); background: var(--blue); color: white; }
+.two-story { border-top: 1px solid var(--site-line); }
+.two-about {
+  position: relative;
+  padding: clamp(70px, 9vw, 148px) var(--site-gutter) clamp(90px, 11vw, 175px);
+  background: #f1f7f9;
+}
+.two-about::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: var(--site-gutter);
+  height: clamp(37px, 5.3vw, 82px);
+  border-left: 1px solid var(--two-branch-line);
+}
+.two-about-layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(26px, 5vw, 76px);
+}
+.two-about .two-heading { margin-top: 20px; }
+.two-about .two-label > span { font-size: 1.45rem; }
+.two-about-reason { max-width: 36em; }
+.two-about-lead {
+  padding-left: 16px;
+  border-left: 1px solid var(--blue);
+  color: var(--heading);
+  font-size: clamp(18px, 1.85vw, 30px);
+  font-weight: 500;
+  line-height: 1.65;
+  text-wrap: balance;
+}
+.two-about-copy,
+.two-action-copy { font-size: clamp(16px, 1.12vw, 18px); line-height: 1.8; }
+.two-about-copy { margin-top: 23px; }
+.two-about-reason .two-text-link { margin-top: 14px; }
+
+/* 動きのない環境では、見出しと本文を一組ずつ読めるようにする。 */
+.two-activity { background: var(--pale-blue); }
+.two-action-stage {
+  padding: 0 var(--site-gutter) clamp(52px, 7vw, 120px);
+}
+.two-activity-head {
+  position: relative;
+  padding-top: clamp(38px, 4.7vw, 74px);
+  padding-bottom: clamp(22px, 2.7vw, 44px);
+}
+.two-activity-head::before {
+  content: "";
+  position: absolute;
+  height: clamp(24px, 3vw, 44px);
+  top: 0;
+  left: 0;
+  border-left: 1px solid var(--two-branch-line);
+}
+.two-activity-head .two-heading { margin-top: 9px; font-size: clamp(28px, 3.5vw, 53px); }
+.two-action-display { display: none; }
+.two-action-list {
+  max-width: 41em;
+}
+.two-action-step {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: 14px;
+  padding-block: clamp(22px, 3.5vw, 48px);
+  border-top: 1px solid var(--two-branch-line);
+}
+.two-action-step:last-child { border-bottom: 1px solid var(--two-branch-line); }
+.two-action-step > :is(h3, .two-action-copy, .two-text-link) { grid-column: 1 / -1; }
+.two-action-progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--two-panel-accent, var(--blue));
+  font-size: .8125rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .08em;
+}
+.two-action-en { color: var(--blue); font-size: clamp(13px, 1.15vw, 17px); font-weight: 600; }
+.two-action-step h3 {
+  margin-top: 8px;
+  font-size: clamp(23px, 2.7vw, 42px);
+  font-weight: 600;
+  line-height: 1.4;
+}
+.two-action-mark { flex: none; margin-right: .16em; color: var(--blue); }
+.two-action-mark rt { font-size: clamp(10px, .85vw, 13px); }
+.two-action-copy { max-width: 30em; margin-top: 16px; text-wrap: pretty; }
+.two-action-step .two-text-link { margin-top: 12px; }
+
+/* 画面と同じ高さの舞台をセクションの内側で固定する。上下の境界では通常フローで動く。 */
+.two-actions[data-sequence] {
+  --action-run: clamp(220px, 38dvh, 365px);
+  min-height: calc(100dvh + 2 * var(--action-run));
+}
+[data-sequence] .two-action-stage {
+  isolation: isolate;
+  position: sticky;
+  top: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(26px, 5vw, 76px);
+  height: 100dvh;
+  padding: 0 var(--site-gutter);
+}
+[data-sequence] .two-activity-head {
+  position: absolute;
+  inset: 0 50% auto var(--site-gutter);
+  padding: clamp(33px, 4.6dvh, 56px) 0 0;
+}
+[data-sequence] .two-activity-head::before { height: clamp(18px, 3dvh, 32px); }
+[data-sequence] .two-activity-head .two-heading {
+  margin-top: 4px;
+  font-size: clamp(20px, 2.15vw, 32px);
+}
+[data-sequence] .two-action-display {
+  display: flex;
+  align-items: baseline;
+  color: var(--heading);
+  font-size: clamp(39px, 6vw, 95px);
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.two-action-words { display: grid; overflow: clip; }
+.two-action-words > span {
+  grid-area: 1 / 1;
+  opacity: var(--word-alpha, 0);
+  transform: translateY(var(--word-y, 0));
+}
+[data-sequence] .two-action-viewport {
+  display: grid;
+  align-items: center;
+  width: min(100%, clamp(30rem, 37vw, 42rem));
+  height: min(66dvh, 640px);
+}
+[data-sequence] .two-action-list {
+  display: grid;
+  max-width: none;
+  margin-inline: 0;
+}
+/* 現在位置、見出し、本文、リンクを一組として切り替える。 */
+[data-sequence] .two-action-step {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+[data-sequence] .two-action-progress {
+  width: 100%;
+  margin-bottom: 12px;
+}
+[data-sequence] .two-action-progress::after {
+  content: "";
+  width: clamp(70px, 12vw, 184px);
+  height: 1px;
+  background: linear-gradient(to right, currentColor, transparent);
+}
+[data-sequence] .two-action-step[data-current] {
+  z-index: 1;
+  opacity: 1;
+  pointer-events: auto;
+}
+/* 一項目ずつ、進んだ方向から短く移動して所定の位置に揃える。 */
+[data-sequence] .two-action-step[data-current="forward"] {
+  --two-action-entry: clamp(12px, 1.7vw, 25px);
+}
+[data-sequence] .two-action-step[data-current="backward"] {
+  --two-action-entry: calc(-1 * clamp(12px, 1.7vw, 25px));
+}
+[data-sequence] .two-action-step:is([data-current="forward"], [data-current="backward"])
+  > :is(.two-action-progress, .two-action-en, .two-action-copy, .two-text-link) {
+  animation: two-action-settle 260ms cubic-bezier(.2, .7, .3, 1);
+}
+@keyframes two-action-settle {
+  from { transform: translateX(var(--two-action-entry)); }
+  to { transform: translateX(0); }
+}
+[data-sequence] .two-action-en {
+  color: var(--two-panel-title, var(--heading));
+  font-size: clamp(26px, 3.6vw, 60px);
+  line-height: 1.15;
+}
+[data-sequence] .two-action-copy {
+  margin-block: 12px 10px;
+  color: var(--two-panel-text, var(--text));
+  font-size: clamp(16px, 1.42vw, 22px);
+  line-height: 1.65;
+}
+[data-sequence] .two-action-step .two-text-link {
+  margin-top: auto;
+  border-color: var(--two-panel-rule, var(--two-branch-line));
+  color: var(--two-panel-accent, var(--blue));
+}
+[data-sequence] .two-action-step .two-text-link:hover { border-color: currentColor; }
+.design-two [data-sequence] .two-action-step a:focus-visible { outline-color: currentColor; }
+[data-sequence] .two-action-step h3 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Activityの固定区間に続けて、開発実績を実際の画面とともに紹介する。 */
+.two-achievements {
+  --two-achievements-accent: #c5eaf5;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(28px, 5vw, 76px);
+  padding: clamp(44px, 6vw, 96px) var(--site-gutter);
+  background: #153743;
+  color: #edf7fa;
+}
+.two-achievements .two-label { color: var(--two-achievements-accent); }
+.two-achievements .two-heading {
+  margin-top: 12px;
+  color: white;
+  font-size: clamp(34px, 5vw, 76px);
+  line-height: 1.25;
+}
+.two-achievements-copy > p:not(.two-label) {
+  max-width: 25em;
+  margin-top: 18px;
+  font-size: clamp(16px, 1.2vw, 20px);
+  line-height: 1.8;
+}
+.two-achievements-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  min-height: 46px;
+  margin-top: clamp(22px, 3vw, 42px);
+  padding: 8px 14px;
+  border: 1px solid var(--two-achievements-accent);
+  color: var(--two-achievements-accent);
+  font-size: .875rem;
+  font-weight: 600;
+}
+.two-achievements-link:is(:hover, :focus-visible) {
+  background: var(--two-achievements-accent);
+  color: #153743;
+}
+.two-achievements .two-achievements-link:focus-visible { outline-color: var(--two-achievements-accent); }
+.two-achievements-project { margin: 0; }
+.two-achievements-project img {
+  width: 100%;
+  height: auto;
+}
+.two-achievements-project figcaption {
+  margin-top: 10px;
+  color: var(--two-achievements-accent);
+  font-size: .8125rem;
+  line-height: 1.6;
+}
+
+.two-news {
+  display: grid;
+  grid-template-columns: minmax(0, .64fr) minmax(0, 1.36fr);
+  gap: clamp(28px, 6vw, 96px);
+  padding: clamp(56px, 8vw, 126px) var(--site-gutter);
+}
+.two-news-head .two-heading { font-size: clamp(44px, 5.6vw, 88px); line-height: 1.05; }
+.two-news-head p { margin-top: 12px; color: var(--two-muted); font-size: .9375rem; }
+.two-news .news-content {
+  min-width: 0;
+  border-top: 1px solid var(--site-line);
+}
+.design-two .two-news .news-content::before { content: none; }
+.two-news .news-item {
+  grid-template-columns: minmax(70px, auto) minmax(92px, auto) minmax(0, 1fr);
+  align-items: center;
+  gap: 8px clamp(14px, 2.5vw, 36px);
+  padding: clamp(16px, 2vw, 30px) 0;
+}
+.two-news .news-date { padding: 0; color: var(--two-muted); font-size: .875rem; font-weight: 400; }
+.two-news .news-item > p { margin-inline: 0; padding: 0; letter-spacing: .02em; line-height: 1.6; }
+.two-news .news-empty { padding: clamp(22px, 3vw, 46px) 0; }
+.two-news .news-empty > .body-copy { margin-top: 8px; }
+.two-news .news-more { color: var(--blue); }
+
+/* 相談先は対等な選択肢として並べ、枠と青色をリンクの手掛かりにする。 */
+.design-two .connect-white .connect-card { grid-template-rows: auto 1fr auto; }
+.design-two .connect-white .connect-index { display: none; }
+.design-two .connect-white .connect-card > .body-copy { margin-top: 16px; }
+.design-two .connect-white .connect-button {
+  justify-self: start;
+  width: fit-content;
+  min-height: 48px;
+  padding: 8px 14px;
+  gap: 16px;
+  border: 1px solid var(--two-branch-line);
+  color: var(--blue);
+  font-size: .875rem;
+  letter-spacing: 0;
+}
+.design-two .connect-white .connect-arrow {
+  width: auto;
+  height: auto;
+  border: 0;
+  border-radius: 0;
+  font-size: 1.125rem;
+}
+.design-two .connect-white .connect-button:is(:hover, :focus-visible) {
+  border-color: var(--blue);
+  background: var(--blue);
+  color: white;
+}
+.design-two .connect-white .connect-button:is(:hover, :focus-visible) > span {
+  background: transparent;
+  color: inherit;
+  transform: none;
+}
+
+/* 背景の比較用。通常の第二案には適用しない。 */
+.design-two[data-background="color"] {
+  --two-learning-surface: #d8eff7;
+  --two-try-surface: #cfe7f3;
+}
+.design-two[data-background="color"] .two-about { background: #f3f8fa; }
+.design-two[data-background="combined"] .two-about {
+  isolation: isolate;
+  background: linear-gradient(to right, #f0f8fb 0 51%, var(--paper) 51%);
+}
+[data-sequence] .two-action-stage::before,
+.design-two[data-background="combined"] .two-about::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* 説明と同時に右の色面を切り替える。濃い青の比較案は文字も同時に切り替えて可読性を保つ。 */
+[data-sequence] .two-action-stage {
+  --two-panel-color: #ceeff2;
+}
+[data-sequence] .two-action-stage:has([aria-labelledby="two-learning-title"][data-current]) {
+  --two-panel-color: var(--two-learning-surface);
+}
+[data-sequence] .two-action-stage:has([aria-labelledby="two-try-title"][data-current]) {
+  --two-panel-color: var(--two-try-surface);
+}
+.design-two[data-background="accent"] [data-sequence] .two-action-stage:has([aria-labelledby="two-try-title"][data-current]) {
+  --two-panel-color: #124f63;
+  --two-panel-title: white;
+  --two-panel-text: #f0fafc;
+  --two-panel-accent: #d2f4ff;
+  --two-panel-rule: #8cb7c4;
+}
+[data-sequence] .two-action-stage::before {
+  inset: 0 0 0 50%;
+  background-color: var(--two-panel-color);
+  transition: background-color 360ms ease-out;
+}
+.design-two[data-background="accent"] [data-sequence] .two-action-stage::before { transition: none; }
+
+/* 「∴」の三点を一組にし、背景の端だけで繰り返す。 */
+.design-two[data-background="pattern"] [data-sequence] .two-action-stage::before,
+.design-two[data-background="combined"] .two-about::before {
+  --two-dot-color: rgb(0 110 150 / .27);
+  background-image:
+    radial-gradient(circle at 36px 17px, var(--two-dot-color) 1.35px, transparent 1.8px),
+    radial-gradient(circle at 28px 29px, var(--two-dot-color) 1.35px, transparent 1.8px),
+    radial-gradient(circle at 44px 29px, var(--two-dot-color) 1.35px, transparent 1.8px);
+  background-size: 72px 55px;
+}
+.design-two[data-background="pattern"] [data-sequence] .two-action-stage::before {
+  inset: 42% 0 0 37%;
+  background-color: transparent;
+  mask-image: radial-gradient(ellipse at bottom right, black 8%, transparent 83%);
+}
+.design-two[data-background="combined"] .two-about::before {
+  --two-dot-color: rgb(0 110 150 / .20);
+  inset: auto 49% 0 0;
+  height: clamp(44px, 9vw, 132px);
+  mask-image: radial-gradient(ellipse at bottom left, black 12%, transparent 89%);
+}
+
+@media (max-width: 799.98px) {
+  .two-hero { min-height: min(550px, calc(100svh - 100px)); }
+  .two-wordmark { font-size: clamp(65px, 19.5vw, 124px); }
+  .two-about { padding-bottom: clamp(65px, 13vw, 92px); }
+  .two-about-layout,
+  .two-achievements,
+  .two-news { grid-template-columns: 1fr; }
+  .two-activity-head { padding-block: 32px 20px; }
+  .two-activity-head::before { height: 18px; }
+  .two-action-mark { margin-right: .28em; }
+  .two-action-copy { margin-top: 12px; }
+  .design-two[data-background="combined"] .two-about { background: #f0f8fb; }
+  .design-two[data-background="combined"] .two-about::before { right: 17%; }
+}
+
+@media (max-width: 999.98px) {
+  .two-news .news-item { grid-template-columns: auto minmax(0, 1fr); }
+  .two-news .news-item > p { grid-column: 1 / -1; }
+}
+
+@media (min-width: 800px) and (max-height: 660px) {
+  [data-sequence] .two-action-copy { margin-bottom: 8px; }
+}

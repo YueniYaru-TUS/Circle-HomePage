@@ -1,0 +1,112 @@
+/* 第二案の詳細ページで、共通の余白と見出しの強弱を揃える。 */
+.two-detail .detail-hero {
+  padding-top: clamp(52px, 6.2vw, 104px);
+  background: var(--two-detail-surface);
+  --detail-cover-surface: var(--two-detail-surface);
+}
+.two-detail .detail-hero h1 {
+  margin-top: clamp(14px, 2vw, 30px);
+  font-size: clamp(3rem, 8.8vw, 9rem);
+  font-weight: 600;
+}
+.two-detail .detail-hero-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(28px, 5vw, 76px);
+  margin-top: clamp(30px, 4vw, 64px);
+  padding-bottom: clamp(36px, 5vw, 80px);
+}
+.two-detail .detail-lead h2 {
+  font-size: clamp(26px, 3vw, 48px);
+  line-height: 1.45;
+}
+.two-detail .detail-lead p {
+  margin-top: 20px;
+  font-size: clamp(1rem, 1.13vw, 1.125rem);
+  line-height: 1.85;
+  text-wrap: pretty;
+}
+.two-detail .detail-toc {
+  padding-block: 8px;
+  gap: 0 clamp(18px, 2.2vw, 36px);
+  border-bottom: 0;
+}
+.two-detail .detail-toc a { font-size: .875rem; }
+.two-detail .detail-toc small { font-size: .75rem; }
+
+/* AboutはHOMEと同じきっかけを「∵」とともに置く。 */
+.two-detail-about .detail-hero { --two-detail-surface: #f1f7f9; }
+.two-detail-origin {
+  border-inline-start: 1px solid var(--blue);
+  padding-inline-start: clamp(18px, 3vw, 44px);
+}
+.two-detail-origin-mark {
+  display: block;
+  color: var(--blue);
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: clamp(3rem, 6vw, 6.5rem);
+  line-height: 1;
+}
+.two-detail-origin p {
+  max-width: 18em;
+  margin-top: 12px;
+  color: var(--heading);
+  font-size: clamp(1.125rem, 1.7vw, 1.75rem);
+  font-weight: 500;
+  line-height: 1.65;
+  text-wrap: balance;
+}
+
+/* ActivityはHOMEの言葉と色を、各項目へのリンクと本文の実例に使う。 */
+.two-detail-activity .detail-hero { --two-detail-surface: #e6faff; }
+.two-detail-activity :is([href="#learning"], #learning) { --two-activity-tint: #daeef8; }
+.two-detail-activity :is([href="#meetup"], #meetup) { --two-activity-tint: #ceeff2; }
+.two-detail-activity :is([href="#try"], #try) { --two-activity-tint: #dff3ef; }
+.two-detail-activities { display: grid; gap: 8px; }
+.two-detail-activities a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 6px clamp(10px, 2vw, 28px);
+  min-height: 54px;
+  padding: 10px clamp(12px, 1.6vw, 24px);
+  border: 1px solid transparent;
+  background: var(--two-activity-tint);
+  color: var(--heading);
+}
+.two-detail-activities a::after { content: "↓"; color: var(--blue); }
+.two-detail-activities a:hover { border-color: var(--blue); }
+.two-detail-action {
+  font-size: clamp(16px, 1.6vw, 24px);
+  font-weight: 600;
+}
+.two-detail-action > span { margin-inline-end: .3em; color: var(--blue); }
+.two-detail-action-label { color: #365962; font-size: .875rem; }
+.two-detail-activity .detail-example {
+  max-inline-size: 35rem;
+  margin-top: clamp(20px, 1.8vw, 28px);
+  padding: 10px clamp(12px, 1.25vw, 18px);
+  background: color-mix(in srgb, var(--two-activity-tint) 30%, var(--paper));
+}
+.two-detail-activity .detail-example h4 { margin-bottom: 5px; }
+
+/* AchievementsはHOMEの濃い青を冒頭に使い、本文の白地につなぐ。 */
+.two-detail-achievements .detail-hero {
+  --two-detail-surface: #153743;
+  --blue: #c5eaf5;
+  --heading: #fff;
+  --detail-line: #52808d;
+  --achv-ink: #edf7fa;
+  color: #edf7fa;
+}
+.two-detail-achievements .detail-hero h1 {
+  font-size: clamp(2.55rem, 8.55vw, 8.5rem);
+}
+.two-detail-achievements .achv-domains li {
+  padding-block: clamp(10px, 1.3vw, 18px);
+}
+
+@media (max-width: 699.98px) {
+  .two-detail .detail-hero-grid { grid-template-columns: minmax(0, 1fr); }
+  .two-detail .detail-toc { gap: 0 18px; }
+  .two-detail .detail-hero h1 { overflow-wrap: anywhere; }
+}

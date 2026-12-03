@@ -26,14 +26,16 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
-      - name: 実績ページとNEWSを生成
+      - name: 実績ページ・比較プレビュー・NEWSを生成
         run: |
           npm ci --ignore-scripts
           npm run build:achievements
+          # 比較版は確認済みのHOME原稿を使い、公開NEWSの生成とは分ける。
+          node _scripts/build-design-preview.mjs _site/design-preview
           npm run build:news
       - name: 公開ファイルをまとめる
         run: |
-          mkdir _site
+          mkdir -p _site
           git ls-files -z -- ':(top,glob)*.html' ':(top,glob)*.css' ':(top,glob)*.js' 'assets/' 'connect/' ':!:assets/news/.gitkeep' |
             xargs -0 cp --parents --target-directory=_site --
           cp sitemap.xml _site/
